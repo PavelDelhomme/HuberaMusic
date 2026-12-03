@@ -328,7 +328,8 @@ export async function maybeAlertTelemetryError(ev: {
       : tracks[0]
         ? ` · ${tracks[0].id}`
         : '';
-  const subject = `[${mailBrand()} ${env}] ${level.toUpperCase()} · ${diagnosis.family} · ${ev.kind}${subjectTrack}`;
+  const cause = (ev.message || diagnosis.summary || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  const subject = `[${mailBrand()} ${env}] ${level.toUpperCase()} · ${diagnosis.family} · ${ev.kind}${subjectTrack}${cause ? ` — ${cause}` : ''}`;
 
   const textSummary = [
     `${mailBrand()} · ${env} · ${level} · ${ev.kind}`,

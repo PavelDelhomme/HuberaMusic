@@ -31,7 +31,7 @@ if (
 ) {
   throw new Error('JWT_SECRET fort requis quand APP_ENV=production|preprod');
 }
-const JWT_SECRET = new TextEncoder().encode(rawJwtSecret || 'ytmusic-dev-secret-change-me');
+const JWT_SECRET = new TextEncoder().encode(rawJwtSecret);
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || '';
 const googleClient = GOOGLE_CLIENT_ID ? new OAuth2Client(GOOGLE_CLIENT_ID) : null;
 
@@ -348,6 +348,7 @@ export function ensureUser(req: Request, res: Response, next: NextFunction) {
         email,
         name: 'Invité',
         passwordHash: hashPassword(randomBytes(8).toString('hex')),
+        isGuest: true,
       });
     }
     req.user = publicUser(user);

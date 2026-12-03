@@ -20,7 +20,7 @@ type OauthTokens = Record<string, unknown>;
 
 function keyFromSecret() {
   return createHash('sha256')
-    .update(process.env.JWT_SECRET || 'ytmusic-dev-secret-change-me')
+    .update(process.env.JWT_SECRET || '')
     .digest();
 }
 

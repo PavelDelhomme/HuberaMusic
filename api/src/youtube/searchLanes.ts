@@ -5,7 +5,7 @@
 
 /** Pas de sursis : dès que la liste Innertube est là, on répond. */
 export const SEARCH_LIST_GRACE_MS = 0;
-export const SEARCH_LIST_HARD_CAP_MS = 8_500;
+export const SEARCH_LIST_HARD_CAP_MS = 4_000;
 /** Catalogue vide seulement. Jamais le repli web de 12 s sur le chemin de la liste. */
 export const SEARCH_WEB_EMPTY_BUDGET_MS = 700;
 
